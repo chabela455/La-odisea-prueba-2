@@ -15,7 +15,7 @@
   --titulos: "Cinzel", serif;
   --texto: "Cormorant Garamond", serif;
   --cursor: url("img/cursor-velero.png") 3 9, auto;
-  --cursor-activo: url("img/cursor-velero-activo.png") 3 9, pointer;
+  --cursor-activo: url("cursor-velero-activo.png") 3 9, pointer;
 }
 
 /* ---------- Base y texturas ---------- */
