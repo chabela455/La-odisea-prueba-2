@@ -1,0 +1,222 @@
+/* =========================================================
+   El canto de las sirenas · hoja de estilos única
+   ========================================================= */
+:root {
+  --ultramar: #1f3a78;
+  --abismo: #0e2036;
+  --petroleo: #123b3f;
+  --ocre: #b8862f;
+  --siena: #8a4a26;
+  --madera: #3b2313;
+  --oro: #c9a44c;
+  --marfil: #f1e7cd;
+  --pergamino: #e3d2a8;
+  --negro: #15100c;
+  --titulos: "Cinzel", serif;
+  --texto: "Cormorant Garamond", serif;
+  --cursor: url("img/cursor-velero.png") 3 9, auto;
+  --cursor-activo: url("img/cursor-velero-activo.png") 3 9, pointer;
+}
+
+/* ---------- Base y texturas ---------- */
+* { box-sizing: border-box; }
+html { cursor: var(--cursor); background: var(--negro); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  color: var(--marfil);
+  font: 500 1.3rem/1.55 var(--texto);
+  background:
+    /* trama de lienzo */
+    repeating-linear-gradient(0deg, rgba(241,231,205,.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 1px, transparent 1px 4px),
+    /* pinceladas de luz y sombra */
+    radial-gradient(ellipse at 18% 8%, rgba(201,164,76,.38), transparent 45%),
+    radial-gradient(ellipse at 85% 40%, rgba(31,58,120,.75), transparent 55%),
+    radial-gradient(ellipse at 20% 85%, rgba(18,59,63,.9), transparent 55%),
+    linear-gradient(170deg, var(--petroleo), var(--abismo) 55%, var(--negro));
+  background-attachment: fixed;
+}
+.final-luz { background-image: radial-gradient(ellipse at 50% 0, rgba(201,164,76,.55), transparent 55%), linear-gradient(180deg, var(--ultramar), var(--abismo) 60%, var(--negro)); }
+.final-sombra { background-image: radial-gradient(ellipse at 50% 0, rgba(138,74,38,.55), transparent 50%), linear-gradient(180deg, var(--petroleo), var(--negro) 70%); }
+
+h1, h2 { font-family: var(--titulos); line-height: 1.2; text-wrap: balance; }
+h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 700; color: var(--oro); text-shadow: 0 3px 12px #000; }
+h2 { font-size: 1.25rem; font-weight: 500; }
+p { margin: 0 0 .8rem; }
+p:last-child { margin-bottom: 0; }
+img { max-width: 100%; }
+
+.lienzo { max-width: 52rem; margin: 0 auto; }
+.lienzo.ancho { max-width: 78rem; }
+.encabezado { text-align: center; margin-bottom: 1.5rem; }
+.encabezado h2 { color: var(--pergamino); letter-spacing: .08em; margin: .4rem 0; }
+
+/* ---------- Cuadros al óleo ---------- */
+.cuadro {
+  margin: 0 auto 1.5rem;
+  padding: 12px;
+  background: linear-gradient(135deg, #6e4d1c, var(--oro) 25%, #7a5420 50%, #e0c272 75%, #5c3f16);
+  box-shadow: 0 18px 45px rgba(0,0,0,.65), inset 0 0 0 2px var(--madera);
+}
+.cuadro img { display: block; width: 100%; height: auto; border: 4px solid var(--madera); filter: sepia(.15) saturate(.95); }
+.cuadro figcaption p { padding-top: .5rem; text-align: center; font-style: italic; color: var(--negro); }
+.cuadro.vertical { max-width: 28rem; }
+
+/* ---------- Pergaminos ---------- */
+.pergamino {
+  margin-bottom: 1.2rem;
+  padding: 1.4rem 1.7rem;
+  color: var(--negro);
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255,250,230,.6), transparent 60%),
+    repeating-linear-gradient(3deg, rgba(138,74,38,.05) 0 2px, transparent 2px 7px),
+    var(--pergamino);
+  border: 1px solid var(--siena);
+  border-radius: 3px;
+  box-shadow: inset 0 0 45px rgba(138,74,38,.45), 0 10px 30px rgba(0,0,0,.5);
+}
+.pergamino h2 { margin: 0 0 .7rem; color: var(--siena); }
+.pergamino a:not(.boton) { color: var(--ultramar); overflow-wrap: anywhere; }
+.consigna, .canto { font-style: italic; }
+.canto { font-size: 1.5rem; color: var(--ultramar); }
+
+/* ---------- Enlaces y botones ---------- */
+a { color: var(--oro); }
+a, label[for], .cabo { cursor: var(--cursor-activo); }
+a:hover, a:focus-visible { filter: brightness(1.25); }
+a:focus-visible { outline: 3px dashed var(--oro); outline-offset: 4px; }
+.boton {
+  display: inline-block;
+  padding: .65rem 1.5rem;
+  font: 600 1.25rem var(--texto);
+  text-decoration: none;
+  color: var(--marfil);
+  background: linear-gradient(var(--siena), var(--madera));
+  border: 2px solid var(--oro);
+  box-shadow: 0 0 0 3px var(--madera), 0 8px 18px rgba(0,0,0,.5);
+  transition: transform .2s, box-shadow .2s;
+}
+.boton:hover, .boton:focus-visible { transform: translateY(-3px); box-shadow: 0 0 0 3px var(--madera), 0 0 22px var(--oro); }
+.acciones { text-align: center; margin: 1.8rem 0; }
+.pie { text-align: center; font-size: 1.1rem; }
+
+/* ---------- Decisiones ---------- */
+.decision { border-top: 2px solid var(--oro); border-bottom: 2px solid var(--oro); padding: .5rem 0 1.2rem; }
+.decision > h2 { text-align: center; color: var(--oro); }
+.opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.2rem; }
+.opcion { display: flex; flex-direction: column; justify-content: space-between; text-align: center; padding: 1.2rem; background: rgba(21,16,12,.65); border: 1px solid var(--ocre); }
+
+/* ---------- Memoria de decisiones (:target) ---------- */
+.ancla { position: fixed; top: 0; left: 0; }
+.si-confianza, .si-control, .con-decision { display: none; }
+#confianza:target ~ main .si-confianza,
+#control:target ~ main .si-control,
+#confianza:target ~ main .con-decision,
+#control:target ~ main .con-decision { display: block; }
+#confianza:target ~ main .sin-decision,
+#control:target ~ main .sin-decision { display: none; }
+
+/* ---------- Nodo exploratorio ---------- */
+.marca-estado { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.tablero { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.escena {
+  position: relative;
+  aspect-ratio: 1000 / 620;
+  container-type: inline-size;
+  background: url("img/cubierta-barco.svg") center / cover;
+  border: 8px solid var(--madera);
+  outline: 2px solid var(--oro);
+  box-shadow: 0 18px 45px rgba(0,0,0,.65);
+  user-select: none;
+}
+.objeto { position: absolute; width: 17%; text-align: center; }
+.objeto label { display: block; transition: transform .2s; }
+.objeto img { display: block; width: 100%; height: auto; margin: 0 auto; filter: drop-shadow(0 5px 5px rgba(0,0,0,.7)); }
+.objeto span, .cabo span {
+  display: inline-block; padding: 0 .4em;
+  font-size: max(.8rem, 1.9cqw); line-height: 1.3;
+  color: var(--marfil); background: rgba(21,16,12,.85); border: 1px solid var(--oro);
+}
+.objeto label:hover { transform: scale(1.1); }
+.objeto label:hover img { filter: drop-shadow(0 0 10px #ffd45e); }
+.obj-anforas { left: 19%; top: 24%; }
+.obj-mapa    { left: 62%; top: 23%; width: 20%; }
+.obj-mapa img { border: 3px solid var(--pergamino); transform: rotate(-4deg); }
+.obj-cuerdas { left: 25%; top: 57%; }
+.obj-mastil  { left: 42%; top: 33%; z-index: 3; }
+
+/* zona de destino: un campo de texto transparente que recibe el arrastre */
+.zona-soltar {
+  position: absolute; left: 39%; top: 26%; width: 23%; height: 42%; z-index: 2;
+  display: none;
+  background: transparent; color: transparent; caret-color: transparent;
+  border: 3px dashed #ffd45e; border-radius: 50%;
+  font-size: 1px; cursor: var(--cursor-activo); outline: none;
+}
+.cabo { position: absolute; left: 56%; top: 68%; width: 19%; z-index: 4; display: none; text-align: center; text-decoration: none; cursor: grab; cursor: url("img/cursor-velero-activo.png") 3 9, grab; }
+.cabo img { display: block; width: 100%; height: auto; }
+.atadura { position: absolute; left: 42%; top: 33%; width: 17%; height: auto; z-index: 3; display: none; pointer-events: none; }
+
+/* bitácora */
+.bitacora { margin: 0; display: flex; flex-direction: column; }
+.bitacora > h2 { order: -3; }
+.contador { order: -2; }
+.bitacora > .exito, .bitacora > .falta-mastil { order: -1; }
+.nota img { display: block; width: 100%; height: auto; border: 3px solid var(--madera); }
+.contador { font-weight: 600; }
+.contador::after { content: counter(vistos) " de 4"; }
+.juego { counter-reset: vistos; }
+.marca-estado:checked { counter-increment: vistos; }
+.nota, .exito, .falta-mastil { display: none; border-top: 1px solid var(--siena); padding-top: .6rem; margin-top: .6rem; }
+.nota h2 { font-size: 1.05rem; margin-bottom: .3rem; }
+.exito { font-weight: 600; color: var(--petroleo); }
+.continuar { display: none; }
+
+.juego:has(#v-anforas:checked) .nota-anforas,
+.juego:has(#v-mastil:checked) .nota-mastil,
+.juego:has(#v-cuerdas:checked) .nota-cuerdas,
+.juego:has(#v-mapa:checked) .nota-mapa { display: block; animation: aparecer .6s ease; }
+.juego:has(.marca-estado:checked) .vacia { display: none; }
+
+/* objetos ya investigados */
+.juego:has(#v-anforas:checked) .obj-anforas span::after,
+.juego:has(#v-mastil:checked) .obj-mastil span::after,
+.juego:has(#v-cuerdas:checked) .obj-cuerdas span::after,
+.juego:has(#v-mapa:checked) .obj-mapa span::after { content: " ✓"; color: var(--oro); }
+
+/* el cabo aparece al investigar las cuerdas; el destino, al conocer además el mástil */
+.juego:has(#v-cuerdas:checked) .cabo { display: block; }
+.juego:has(#v-cuerdas:checked):not(:has(#v-mastil:checked)) .falta-mastil { display: block; }
+.juego:has(#v-cuerdas:checked):has(#v-mastil:checked) .zona-soltar { display: block; z-index: 3; animation: latido 1.6s ease-in-out infinite; }
+
+/* cuerda soltada sobre el mástil */
+.juego:has(#soltar:valid) .cabo { display: none; }
+.juego:has(#soltar:valid) .zona-soltar { pointer-events: none; border-color: transparent; animation: none; opacity: 0; }
+.juego:has(#soltar:valid) .atadura,
+.juego:has(#soltar:valid) .exito { display: block; animation: aparecer .8s ease; }
+
+/* condición de avance: 4 elementos + arrastre */
+.juego:has(#v-anforas:checked):has(#v-mastil:checked):has(#v-cuerdas:checked):has(#v-mapa:checked):has(#soltar:valid) .continuar { display: block; }
+.juego:has(#v-anforas:checked):has(#v-mastil:checked):has(#v-cuerdas:checked):has(#v-mapa:checked):has(#soltar:valid) .bloqueado { display: none; }
+
+.marca-estado:focus-visible ~ .tablero { outline: 2px dashed var(--oro); }
+
+@keyframes aparecer { from { opacity: 0; transform: translateY(8px); } }
+@keyframes latido { 50% { box-shadow: 0 0 24px #ffd45e; } }
+
+/* ---------- Créditos ---------- */
+.ficha { border-top: 1px solid var(--siena); padding: .8rem 0; font-size: 1.15rem; }
+.ficha h2 { font-size: 1.05rem; margin-bottom: .4rem; }
+.ficha p { margin: 0; }
+
+/* ---------- Pantallas chicas ---------- */
+@media (max-width: 800px) {
+  body { font-size: 1.15rem; padding: 1.2rem .6rem; }
+  .tablero { grid-template-columns: 1fr; }
+  .pergamino { padding: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

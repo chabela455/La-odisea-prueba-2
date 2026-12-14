@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La cubierta · El canto de las sirenas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="pagina-cubierta">
+<main class="lienzo ancho juego">
+    <header class="encabezado">
+      <h1>La cubierta</h1>
+      <h2>II. Los preparativos a bordo</h2>
+      <p>Investigá los cuatro elementos en el orden que quieras. Después arrastrá el cabo de cuerda y soltalo sobre el mástil.</p>
+    </header>
+    <input class="marca-estado" type="radio" id="v-anforas" name="anforas" aria-label="Investigar las ánforas de cera">
+    <input class="marca-estado" type="radio" id="v-mastil" name="mastil" aria-label="Investigar el mástil">
+    <input class="marca-estado" type="radio" id="v-cuerdas" name="cuerdas" aria-label="Investigar las cuerdas">
+    <input class="marca-estado" type="radio" id="v-mapa" name="mapa" aria-label="Investigar el mapa de navegación">
+
+    <section class="tablero" aria-label="Exploración de la cubierta">
+      <div class="escena">
+        <div class="objeto obj-anforas">
+          <label for="v-anforas"><img src="img/anforas.svg" alt="Tres ánforas de barro llenas de cera" draggable="false"><span>Ánforas de cera</span></label>
+        </div>
+        <div class="objeto obj-mapa">
+          <label for="v-mapa"><img src="img/mapa-grecia-antigua.jpeg" alt="Mapa ilustrado de la antigua Grecia con el mar Egeo, islas, naves y criaturas marinas" draggable="false"><span>Mapa de navegación</span></label>
+        </div>
+        <div class="objeto obj-cuerdas">
+          <label for="v-cuerdas"><img src="img/cuerdas.svg" alt="Rollo de cuerdas gruesas" draggable="false"><span>Cuerdas</span></label>
+        </div>
+        <div class="objeto obj-mastil">
+          <label for="v-mastil"><img src="img/mastil.svg" alt="Mástil de la nave visto desde arriba" draggable="false"><span>Mástil</span></label>
+        </div>
+        <input type="text" id="soltar" class="zona-soltar" required pattern=".*#cabo-de-odiseo" autocomplete="off" spellcheck="false" tabindex="-1" aria-label="Soltar aquí el cabo, sobre el mástil">
+        <img class="atadura" src="img/cuerda-atada.svg" alt="Cuerdas enrolladas alrededor del mástil" draggable="false">
+        <a class="cabo" href="#cabo-de-odiseo" draggable="true"><img src="img/cabo.svg" alt="Cabo de cuerda suelto" draggable="false"><span>Arrastrame al mástil</span></a>
+      </div>
+
+      <aside class="bitacora pergamino" aria-live="polite">
+        <h2>Bitácora</h2>
+        <p class="contador">Elementos investigados: </p>
+        <p class="vacia">Todavía no hay anotaciones. Tocá un objeto de la cubierta.</p>
+        <article class="nota nota-anforas">
+          <h2>La cera</h2>
+          <p>Panales apretados dentro del barro. Al sol, entre los dedos, la cera se ablanda.</p><p>Con ella se taparán los oídos de los remeros. Si el trabajo se hace bien, ninguno escuchará el canto.</p>
+        </article>
+        <article class="nota nota-mastil">
+          <h2>El mástil</h2>
+          <p>«Aquí», piensa Odiseo. De pie, atado al palo, podrá escuchar sin moverse hacia ellas.</p><p>Circe le dijo cómo sobrevivir. No le prohibió oír. Y él quiere probar lo prohibido.</p>
+        </article>
+        <article class="nota nota-cuerdas">
+          <h2>Las cuerdas</h2>
+          <p>Trenzadas y firmes. Tendrán que inmovilizarlo de pies y manos, y aguantar cuando él mismo quiera romperlas.</p><p>Hay un cabo suelto sobre la cubierta: llevalo hasta el mástil.</p>
+        </article>
+        <article class="nota nota-mapa">
+          <h2>El rumbo</h2>
+          <p>El dedo sigue la costa y se detiene en un punto sin nombre. La isla de las sirenas está muy cerca.</p><p>El viento empieza a caer. Queda poco tiempo.</p>
+        <img src="img/mapa-grecia-antigua.jpeg" alt="Mapa de la antigua Grecia ampliado, con sus regiones, islas y mares">
+        </article>
+        <p class="falta-mastil">Antes de atar la cuerda, revisá el mástil para saber dónde sujetarla.</p>
+        <p class="exito">El nudo se cierra alrededor de la madera. Ya está todo dispuesto para que Odiseo pueda ser atado antes del encuentro.</p>
+      </aside>
+    </section>
+
+    <nav class="acciones" aria-label="Navegación">
+      <p class="bloqueado">El siguiente paso se abrirá cuando hayas investigado los cuatro elementos y sujetado la cuerda al mástil.</p>
+      <p class="continuar"><a class="boton" href="preparativos.html">Reunir a la tripulación</a></p>
+      <p><a class="volver" href="index.html">Volver al umbral</a></p>
+    </nav>
+  </main>
+  <footer class="pie"><p><a href="creditos.html">Créditos y licencia</a></p></footer>
+</body>
+</html>
